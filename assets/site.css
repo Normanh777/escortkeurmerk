@@ -208,7 +208,11 @@ p{margin:0}
 .tekst code{font-size:.92em;background:var(--papier);padding:2px 6px;border-radius:6px}
 .bureau-beeld.foto{background:var(--petrol-diep);padding:0}
 .bureau-beeld.foto::before,.bureau-beeld.foto::after{content:none}
-.bureau-beeld.foto img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.bureau-beeld.foto{position:relative;overflow:hidden;display:block;width:100%}
+.bureau-beeld.foto img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:top left;display:block}
+.bureau{min-width:0}
+.bureau-tekst{min-width:0}
+.bureau-tekst h3,.bureau-tekst span{overflow-wrap:anywhere}
 .profielbeeld{max-width:560px;border-radius:18px;border:1px solid var(--lijn);display:block;height:auto;margin:6px 0 4px}
 .formfout{padding:12px 14px;border-radius:10px;background:var(--roos-zacht);color:#5A0F25;font-weight:600}
 .bureaus{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
