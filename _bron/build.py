@@ -624,10 +624,12 @@ def relatief(tekst, pad):
     tekst = tekst.replace('src="/assets/', f'src="{diepte}assets/').replace('href="/voor-escort-bureaus/#banner"', f'href="{diepte}voor-escort-bureaus/index.html#banner"')
     return tekst.replace("</body>", WACHT + "\n</body>") if pad != "/" else tekst
 
+import hashlib
+CSSV = hashlib.md5(css.encode()).hexdigest()[:8]
 for pad, tekst in PAGINAS.items():
     doel = UIT / pad.strip("/") / "index.html"
     doel.parent.mkdir(parents=True, exist_ok=True)
-    doel.write_text(relatief(tekst, pad) if VOORBEELD else tekst, encoding="utf-8")
+    doel.write_text(relatief(tekst, pad) if VOORBEELD else tekst.replace('/assets/site.css"', f'/assets/site.css?v={CSSV}"'), encoding="utf-8")
 
 if not VOORBEELD:
     urls = "".join(f"<url><loc>{BASIS}{p}</loc><lastmod>2026-11-25</lastmod></url>\n" for p in PAGINAS if p != "/bedankt/")
