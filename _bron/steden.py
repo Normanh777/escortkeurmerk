@@ -89,7 +89,7 @@ STEDEN = {
   ]),
 
 "/rotterdam/": dict(
-  naam="Rotterdam", gemeente="Rotterdam", provincie="Zuid-Holland", bureaus=["Escorts in Rotterdam"],
+  naam="Rotterdam", gemeente="Rotterdam", provincie="Zuid-Holland", bureaus=[],
   kern="In Rotterdam verleent de burgemeester de vergunning voor een escortbedrijf. Verleende vergunningen worden gepubliceerd in het Gemeenteblad.",
   regels=[
     "De Rotterdamse APV verbiedt het uitoefenen van een seksbedrijf zonder vergunning.",
@@ -102,7 +102,6 @@ STEDEN = {
            ("Raad van State, uitspraak 202204437/1/A3 over de APV Rotterdam 2012", "https://www.raadvanstate.nl/@149150/202204437-1-a3/")],
   vragen=[
     ("Hoe controleer ik of een Rotterdams escortbureau een vergunning heeft?", "Rotterdam publiceert verleende vergunningen in het Gemeenteblad. Je vindt ze op officielebekendmakingen.nl."),
-    ("Welk bureau met het Escort Keurmerk werkt in Rotterdam?", "Escorts in Rotterdam."),
     ("Mag een escortbureau in Rotterdam klanten op het eigen adres ontvangen?", "Nee, niet met een escortvergunning. Voor ontvangst op locatie geldt een andere, zwaardere vergunning."),
   ]),
 

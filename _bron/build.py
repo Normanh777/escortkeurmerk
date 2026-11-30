@@ -19,7 +19,7 @@ PROVINCIES_ALLE = [
  ("Gelderland", [("Arnhem","/arnhem/"),("Nijmegen","/Nijmegen/"),("Apeldoorn","/Apeldoorn/"),("Ede","/ede/"),("Doetinchem","/Doetinchem/")]),
  ("Utrecht", [("Utrecht","/utrecht/"),("Amersfoort","/Amersfoort/"),("Veenendaal","/veenendaal"),("Nieuwegein","/Nieuwegein/"),("Zeist","/Zeist/")]),
  ("Noord-Holland", [("Amsterdam","/amsterdam/",3),("Haarlem","/Haarlem/"),("Zaanstad","/zaanstad/"),("Alkmaar","/alkmaar/"),("Haarlemmermeer","/haarlemmermeer/")]),
- ("Zuid-Holland", [("Rotterdam","/rotterdam/",1),("Den Haag","/den-haag/")]),
+ ("Zuid-Holland", [("Rotterdam","/rotterdam/"),("Den Haag","/den-haag/")]),
  ("Zeeland", [("Middelburg","/middelburg/"),("Vlissingen","/vlissingen/"),("Goes","/goes/"),("Terneuzen","/terneuzen/"),("Hulst","/hulst/")]),
  ("Noord-Brabant", [("Eindhoven","/eindhoven/"),("Tilburg","/tilburg/"),("Breda","/Breda/"),("Den Bosch","/Den-bosch/"),("Helmond","/helmond/")]),
  ("Limburg", [("Maastricht","/Maastricht/"),("Venlo","/venlo/"),("Sittard-Geleen","/Sittard-Geleen/"),("Heerlen","/Heerlen/"),("Roermond","/roermond/")]),
@@ -28,7 +28,6 @@ PROVINCIES_ALLE = [
 BUREAUS = [
  ("Pretty Women Escort", "/pretty-women-escort/", "Escortbureau", "Amsterdam", "b1", "P"),
  ("Erotic Massage Amsterdam", "/erotic-massage-amsterdam/", "Massage aan huis en in hotel", "Amsterdam", "b2", "E"),
- ("Escorts in Rotterdam", "/escorts-in-rotterdam/", "Escortbureau", "Rotterdam", "b3", "R"),
  ("Desire Escorts", "/desire-escorts/", "Escortbureau", "Amsterdam", "b4", "D"),
 ]
 
@@ -89,6 +88,18 @@ css += """
 .blog h2{font-size:1.35rem;line-height:1.25}
 .bronnen{font-size:.95rem}
 .bronnen a{overflow-wrap:anywhere}
+.formulier{display:grid;gap:16px;max-width:560px;margin:8px 0 12px;padding:22px;background:var(--wit);border:1px solid var(--lijn);border-radius:18px}
+.formulier p{margin:0}
+.veld{display:grid;gap:6px}
+.veld label{font-weight:600}
+.veld label span{font-weight:400;color:var(--inkt-zacht)}
+.veld input,.veld textarea{width:100%;min-height:48px;padding:10px 14px;border:1px solid #8C8494;border-radius:10px;font:400 1rem var(--body);color:var(--inkt);background:#fff}
+.veld textarea{resize:vertical}
+.veld input:focus-visible,.veld textarea:focus-visible{outline:3px solid var(--roos);outline-offset:1px}
+.veld small,.klein{font-size:.9rem;color:var(--inkt-zacht)}
+.valkuil{position:absolute;left:-9999px}
+.formfout{padding:12px 14px;border-radius:10px;background:var(--roos-zacht);color:#5A0F25;font-weight:600}
+.bureaus{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .stedenrij{display:flex;flex-wrap:wrap;gap:8px}
 .stedenrij a{background:var(--wit);border:1px solid var(--lijn);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:.95rem}
 .stedenrij a:hover{border-color:var(--petrol)}
@@ -169,7 +180,6 @@ def pagina(pad, titel, beschrijving, h1, inleiding, inhoud, vragen=None, extra_s
 <section class="band"><div class="wrap"><p class="bijgewerkt">Laatst bijgewerkt: {bijgewerkt}</p></div></section>
 </main>
 {voet}
-<script src="/assets/chat.js" defer></script>
 </body>
 </html>
 """
@@ -273,7 +283,7 @@ PAGINAS["/voor-escort-bureaus/"] = pagina(
   <h2>Zo meld je je aan</h2>
   <ol>
     <li>Een vermelding kost € 25 per maand, exclusief btw. De details staan op de pagina <a href="/tarieven/">Tarieven</a>.</li>
-    <li>Meld je bureau aan via de chat op de pagina <a href="/aanmelden/">Aanmelden</a> en stuur de gegevens van je bureau mee.</li>
+    <li>Meld je bureau aan met het formulier op de pagina <a href="/aanmelden/">Aanmelden</a>.</li>
     <li>Na goedkeuring zetten we je profielpagina online en plaats je de keurmerkbanner op je eigen website.</li>
   </ol>
   <p><a class="knop" href="/aanmelden/">Bureau aanmelden</a></p>
@@ -369,24 +379,38 @@ PAGINAS["/tarieven/"] = pagina(
   "priceSpecification": {"@type": "UnitPriceSpecification", "price": "25.00", "priceCurrency": "EUR", "unitCode": "MON"}})
 
 
-# ---------- Contact en aanmelden (via de chat) ----------
+# ---------- Contact en aanmelden (formulieren) ----------
+FOUT = '<p class="formfout" id="formfout" hidden>Het versturen is niet gelukt. Controleer de verplichte velden en probeer het opnieuw.</p>'
+FOUTJS = '<script>if(location.search.indexOf("fout")>-1)document.getElementById("formfout").hidden=false;</script>'
+def veld(naam, label, soort="text", verplicht=True, hulp="", auto=""):
+    v = " required" if verplicht else ""
+    a = f' autocomplete="{auto}"' if auto else ""
+    h = f'<small id="h-{naam}">{hulp}</small>' if hulp else ""
+    d = f' aria-describedby="h-{naam}"' if hulp else ""
+    kern = (f'<textarea id="{naam}" name="{naam}" rows="6"{v}{d}></textarea>' if soort == "textarea"
+            else f'<input id="{naam}" name="{naam}" type="{soort}"{v}{a}{d}>')
+    return f'<p class="veld"><label for="{naam}">{label}{"" if verplicht else " <span>(niet verplicht)</span>"}</label>{kern}{h}</p>'
+def formulier(soort, velden, knop):
+    return (f'<form class="formulier" id="formulier" action="/verstuur.php" method="post">{FOUT}'
+            f'<input type="hidden" name="soort" value="{soort}">'
+            '<p class="valkuil" aria-hidden="true"><label>Laat dit veld leeg <input name="bedrijfswebsite" tabindex="-1" autocomplete="off"></label></p>'
+            + "".join(velden) +
+            f'<p><button class="knop" type="submit">{knop}</button></p>'
+            '<p class="klein">We gebruiken je gegevens alleen om je bericht te behandelen.</p></form>' + FOUTJS)
+
 PAGINAS["/contact/"] = pagina(
  "/contact/",
  "Contact met Escort Keurmerk",
- "Neem contact op met Escort Keurmerk via de chat: voor vragen over het keurmerk, een aangesloten bureau of een klacht.",
+ "Neem contact op met Escort Keurmerk via het contactformulier: voor vragen over het keurmerk, een aangesloten bureau of een klacht.",
  "Contact",
- "Je bereikt ons via de chat op deze website.",
- """
+ "Stuur ons een bericht met het formulier op deze pagina.",
+ f"""
 <section class="band"><div class="wrap"><div class="tekst">
-  <p class="kern">Heb je een vraag over het keurmerk, over een aangesloten bureau of wil je een slechte ervaring melden? Open de chat en stuur ons je bericht.</p>
-  <p><a class="knop" href="/contact/" data-chat>Open de chat</a></p>
-  <h2>Waarvoor kun je bij ons terecht?</h2>
-  <ul>
-    <li>Vragen over wat het Escort Keurmerk inhoudt</li>
-    <li>Een klacht of slechte ervaring met een aangesloten bureau</li>
-    <li>Een fout op een van onze pagina's</li>
-    <li>Je bureau aanmelden of je vermelding wijzigen</li>
-  </ul>
+  <p class="kern">Heb je een vraag over het keurmerk, over een aangesloten bureau of wil je een slechte ervaring melden? Vul het formulier in, dan nemen we per e-mail contact met je op.</p>
+  {formulier("contact", [veld("naam", "Je naam", auto="name"), veld("email", "Je e-mailadres", "email", auto="email"),
+     veld("onderwerp", "Onderwerp", verplicht=False), veld("bericht", "Je bericht", "textarea")], "Verstuur bericht")}
+  <h2>Je bureau aanmelden?</h2>
+  <p>Gebruik daarvoor het <a href="/aanmelden/">aanmeldformulier</a>.</p>
   <h2>Een afspraak maken met een escort?</h2>
   <p>Escort Keurmerk bemiddelt niet in afspraken. Neem daarvoor rechtstreeks contact op met een bureau uit het <a href="/overzicht/">bureau-overzicht</a>.</p>
   <h2>Vermoed je uitbuiting?</h2>
@@ -397,29 +421,30 @@ PAGINAS["/contact/"] = pagina(
 PAGINAS["/aanmelden/"] = pagina(
  "/aanmelden/",
  "Je escortbureau aanmelden bij Escort Keurmerk",
- "Meld je escortbureau met vergunning aan voor het Escort Keurmerk. Aanmelden gaat via de chat en kost € 25 per maand, exclusief btw.",
+ "Meld je escortbureau met vergunning aan voor het Escort Keurmerk met het aanmeldformulier. Een vermelding kost € 25 per maand, exclusief btw.",
  "Bureau aanmelden",
- "Aanmelden gaat via de chat. Houd de gegevens van je bureau bij de hand.",
- """
+ "Vul het formulier in. Houd het nummer van je vergunning bij de hand.",
+ f"""
 <section class="band"><div class="wrap"><div class="tekst">
-  <p class="kern">Een vermelding met het Escort Keurmerk kost € 25 per maand, exclusief btw. Je betaalt per factuur.</p>
-  <h2>Stuur deze gegevens mee</h2>
-  <ul>
-    <li>De naam en de website van je bureau</li>
-    <li>De gemeente waar je bureau gevestigd is en het nummer van je vergunning</li>
-    <li>De steden waar je bureau werkt</li>
-    <li>Je openingstijden en een korte omschrijving van je bureau</li>
-    <li>De gegevens voor de factuur</li>
-  </ul>
-  <p><a class="knop" href="/aanmelden/" data-chat>Open de chat en meld je aan</a></p>
+  <p class="kern">Een vermelding met het Escort Keurmerk kost € 25 per maand, exclusief btw. Je betaalt per factuur. Na je aanmelding nemen we per e-mail contact met je op.</p>
+  {formulier("aanmelden", [veld("bureau", "Naam van je bureau", auto="organization"), veld("site", "Website van je bureau", hulp="Bijvoorbeeld www.jouwbureau.nl"),
+     veld("gemeente", "Gemeente waar je bureau gevestigd is"), veld("vergunning", "Nummer van je vergunning"),
+     veld("steden", "Steden waar je bureau werkt", verplicht=False), veld("naam", "Contactpersoon", auto="name"),
+     veld("email", "E-mailadres", "email", auto="email"), veld("telefoon", "Telefoonnummer", "tel", verplicht=False, auto="tel"),
+     veld("bericht", "Toelichting", "textarea", verplicht=False, hulp="Bijvoorbeeld je openingstijden en een korte omschrijving van je bureau.")], "Verstuur aanmelding")}
   <h2>Daarna</h2>
   <ol>
+    <li>Wij controleren je gegevens en sturen je de factuur.</li>
     <li>Wij zetten je profielpagina online en vermelden je bureau in de steden waar je werkt.</li>
     <li>Jij plaatst de <a href="/voor-escort-bureaus/#banner">keurmerkbanner</a> op je eigen website.</li>
   </ol>
   <p>Lees eerst de <a href="/tarieven/">voorwaarden</a> als je dat nog niet hebt gedaan.</p>
 </div></div></section>
 """)
+
+PAGINAS["/bedankt/"] = pagina("/bedankt/", "Bericht verstuurd | Escort Keurmerk", "Je bericht aan Escort Keurmerk is verstuurd.",
+ "Bedankt, je bericht is verstuurd", "We nemen per e-mail contact met je op.",
+ '<section class="band"><div class="wrap"><div class="tekst"><p><a class="tekstlink" href="/">Terug naar de homepage</a></p></div></div></section>')
 
 
 # ---------- Bureauprofielen ----------
@@ -448,7 +473,7 @@ for n, u, t, s, k, l in BUREAUS:
     <tr><th scope="row">Vergunningnummer</th><td>{VERGUNNING}</td></tr>
     {site}
   </table>
-  <p>Onder dezelfde vergunning werken ook {", ".join(andere[:-1])} en {andere[-1]}.</p>
+  <p>Onder dezelfde vergunning werken ook {" en ".join(andere)}.</p>
   {diensten}
   <h2>De regels in {s}</h2>
   <p>Wat de gemeente van een escortbedrijf vraagt, lees je op de pagina <a href="{stadpad}">Escortbureaus in {s}</a>.</p>
@@ -554,7 +579,7 @@ home = home.replace("<title>Escort Keurmerk homepage</title>", "<title>Escort Ke
 home = home.replace('<div class="provincies" id="provincies"></div>', f'<div class="provincies">{provincies_html()}</div>')
 home = home.replace('<option value="/overzicht/">Kies je stad</option>', '<option value="/overzicht/">Kies je stad</option>' + opties_html())
 home = re.sub(r"// Steden met hun oude URL's.*?// Guilloche-ringen", 'var keuze = document.getElementById("stad");\n  // Guilloche-ringen', home, flags=re.S)
-home = home.replace("</body>", '<script src="/assets/chat.js" defer></script>\n</body>')
+home = re.sub(r'(<div class="bureaus">).*?(</div>\s*<p class="onder"><a class="tekstlink" href="/overzicht/">)', lambda m: m.group(1) + bureaus_html() + m.group(2), home, flags=re.S)
 home = re.sub(r'<div class="blog">.*?</div>\s*(?=<p class="onder">)', lambda m: bloglijst(LIVE[:3]) + "\n    ", home, flags=re.S)
 PAGINAS["/"] = home
 
@@ -563,7 +588,7 @@ if UIT.exists(): shutil.rmtree(UIT)
 (UIT / "assets").mkdir(parents=True)
 (UIT / "assets" / "site.css").write_text(css.strip() + "\n", encoding="utf-8")
 shutil.copy(ROOT / "keurmerk.svg", UIT / "assets" / "keurmerk.svg")
-if not VOORBEELD: shutil.copy(ROOT / "chat.js", UIT / "assets" / "chat.js")
+if not VOORBEELD: shutil.copy(ROOT / "verstuur.php", UIT / "verstuur.php")
 
 def relatief(tekst, pad):
     diepte = "" if pad == "/" else "../"
@@ -573,7 +598,6 @@ def relatief(tekst, pad):
         if doel in PAGINAS: return f'{m.group(1)}="{diepte}{doel.strip("/") + "/" if doel != "/" else ""}index.html"'
         return m.group(0)
     tekst = re.sub(r'(href)="(/[^"#]*)"', vervang, tekst)
-    tekst = tekst.replace('<script src="/assets/chat.js" defer></script>\n', '')
     tekst = tekst.replace('src="/assets/', f'src="{diepte}assets/').replace('href="/voor-escort-bureaus/#banner"', f'href="{diepte}voor-escort-bureaus/index.html#banner"')
     return tekst.replace("</body>", WACHT + "\n</body>") if pad != "/" else tekst
 
@@ -583,10 +607,11 @@ for pad, tekst in PAGINAS.items():
     doel.write_text(relatief(tekst, pad) if VOORBEELD else tekst, encoding="utf-8")
 
 if not VOORBEELD:
-    urls = "".join(f"<url><loc>{BASIS}{p}</loc><lastmod>2026-11-25</lastmod></url>\n" for p in PAGINAS)
+    urls = "".join(f"<url><loc>{BASIS}{p}</loc><lastmod>2026-11-25</lastmod></url>\n" for p in PAGINAS if p != "/bedankt/")
     (UIT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
     regels = "".join(f"Redirect 301 /plaats/{p.strip('/').lower()}/ {p}\n" for p in STEDEN)
     regels += "".join(f"Redirect 302 {p} /overzicht/\n" for p in OVERGESLAGEN)
+    regels += "Redirect 302 /escorts-in-rotterdam/ /overzicht/\n"
     regels += "RedirectMatch 404 ^/(_bron|README\\.md)\n"
     (UIT / ".htaccess").write_text(regels, encoding="utf-8")
     (UIT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASIS}/sitemap.xml\n", encoding="utf-8")

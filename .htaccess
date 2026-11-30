@@ -53,4 +53,5 @@ Redirect 302 /emmeloord/ /overzicht/
 Redirect 302 /veenendaal /overzicht/
 Redirect 302 /goes/ /overzicht/
 Redirect 302 /Den-bosch/ /overzicht/
+Redirect 302 /escorts-in-rotterdam/ /overzicht/
 RedirectMatch 404 ^/(_bron|README\.md)
