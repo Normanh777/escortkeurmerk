@@ -103,6 +103,13 @@ css += """
 .veld input:focus-visible,.veld textarea:focus-visible{outline:3px solid var(--roos);outline-offset:1px}
 .veld small,.klein{font-size:.9rem;color:var(--inkt-zacht)}
 .valkuil{position:absolute;left:-9999px}
+.banner{margin-top:26px;padding-top:26px;border-top:1px solid var(--lijn);align-items:start}
+.banner-info{display:grid;gap:10px;min-width:0;justify-items:start}
+.banner-info .code{width:100%}
+.banner-beeld.donker{background:var(--petrol-diep)}
+.banner-beeld img{max-width:100%;height:auto}
+.codelabel{font-weight:600;margin-top:6px}
+.tekst code{font-size:.92em;background:var(--papier);padding:2px 6px;border-radius:6px}
 .bureau-beeld.foto{background:var(--petrol-diep);padding:0}
 .bureau-beeld.foto::before,.bureau-beeld.foto::after{content:none}
 .bureau-beeld.foto img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
@@ -123,7 +130,7 @@ css += """
 .tarief li svg{width:22px;height:22px;margin-top:3px}
 .banner{display:grid;gap:18px;align-items:start;max-width:none}
 .banner-beeld{background:var(--wit);border:1px solid var(--lijn);border-radius:20px;padding:22px;display:grid;place-items:center}
-.banner-beeld img{width:160px;height:160px}
+.banner-beeld img{max-width:100%;height:auto}
 .code{background:var(--petrol-diep);color:#EAF2F0;border-radius:16px;padding:18px;font:500 .88rem/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre-wrap;word-break:break-word;margin:0}
 .kopieer{justify-self:start}
 @media(min-width:760px){.banner{grid-template-columns:220px 1fr}}
@@ -598,6 +605,8 @@ if UIT.exists(): shutil.rmtree(UIT)
 (UIT / "assets" / "site.css").write_text(css.strip() + "\n", encoding="utf-8")
 shutil.copy(ROOT / "keurmerk.svg", UIT / "assets" / "keurmerk.svg")
 shutil.copytree(ROOT / "bureaus", UIT / "assets" / "bureaus")
+shutil.copytree(ROOT / "banners", UIT / "assets" / "banners")
+shutil.copy(ROOT / "banner.js", UIT / "assets" / "banner.js")
 if not VOORBEELD: shutil.copy(ROOT / "verstuur.php", UIT / "verstuur.php")
 
 def relatief(tekst, pad):

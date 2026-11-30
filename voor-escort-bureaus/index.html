@@ -87,20 +87,58 @@
   </ol>
   <p><a class="knop" href="/aanmelden/">Bureau aanmelden</a></p>
 </div></div></section>
-
 <section class="band wit" id="banner"><div class="wrap">
   <div class="intro"><h2>De keurmerkbanner voor je website</h2>
-  <p>Aangesloten bureaus plaatsen de keurmerkbanner op hun eigen website. De banner linkt naar escortkeurmerk.nl, zodat bezoekers kunnen nagaan dat je bureau is aangesloten. Kopieer de code en plak hem in de voettekst of op de homepage van je site.</p></div>
+  <p>Aangesloten bureaus plaatsen de keurmerkbanner op hun eigen website. De banner linkt naar escortkeurmerk.nl, zodat bezoekers kunnen nagaan dat je bureau is aangesloten. Kies een vorm en gebruik een van de drie manieren.</p></div>
+  <div class="tekst">
+    <ol>
+      <li><strong>Code met afbeelding en link.</strong> Plak de code in de voettekst of op de homepage van je site. Dit is de eenvoudigste manier en werkt overal.</li>
+      <li><strong>Script.</strong> Plak het script op de plek waar de banner moet komen. De banner verschijnt daar vanzelf en blijft actueel als wij hem vernieuwen. Met <code>data-breedte="200"</code> stel je de breedte in pixels in.</li>
+      <li><strong>Zelf uploaden.</strong> Download de banner, upload hem in je eigen website en laat hem linken naar https://escortkeurmerk.nl/.</li>
+    </ol>
+  </div>
   <div class="banner">
-    <div class="banner-beeld"><img src="/assets/keurmerk.svg" alt="Escort Keurmerk" width="160" height="160"></div>
-    <div style="display:grid;gap:12px;min-width:0">
-      <pre class="code" id="bannercode">&lt;a href="https://escortkeurmerk.nl/" title="Escort Keurmerk"&gt;&lt;img src="https://escortkeurmerk.nl/assets/keurmerk.svg" alt="Escort Keurmerk: escortbureau met vergunning" width="160" height="160" loading="lazy"&gt;&lt;/a&gt;</pre>
-      <button class="knop kopieer" type="button" id="kopieer">Kopieer de code</button>
+    <div class="banner-beeld wit"><img src="/assets/banners/keurmerk-rond.svg" alt="Rond zegel" width="160" height="160"></div>
+    <div class="banner-info">
+      <h3>Rond zegel</h3>
+      <p>Past in een voettekst of naast je contactgegevens. Download: <a href="/assets/banners/keurmerk-rond.png" download>PNG</a> of <a href="/assets/banners/keurmerk-rond.svg" download>SVG</a>.</p>
+      <p class="codelabel">Code met afbeelding en link</p>
+      <pre class="code" id="html-rond">&lt;a href=&quot;https://escortkeurmerk.nl/&quot; title=&quot;Escort Keurmerk&quot;&gt;&lt;img src=&quot;https://escortkeurmerk.nl/assets/banners/keurmerk-rond.svg&quot; alt=&quot;Escort Keurmerk: escortbureau met vergunning&quot; width=&quot;160&quot; height=&quot;160&quot; loading=&quot;lazy&quot;&gt;&lt;/a&gt;</pre>
+      <button class="knop kopieer" type="button" data-kopieer="html-rond">Kopieer de code</button>
+      <p class="codelabel">Script</p>
+      <pre class="code" id="js-rond">&lt;script src=&quot;https://escortkeurmerk.nl/assets/banner.js&quot; data-vorm=&quot;rond&quot; async&gt;&lt;/script&gt;</pre>
+      <button class="knop kopieer" type="button" data-kopieer="js-rond">Kopieer het script</button>
+    </div>
+  </div>
+  <div class="banner">
+    <div class="banner-beeld wit"><img src="/assets/banners/keurmerk-liggend.svg" alt="Liggende banner, donker" width="320" height="100"></div>
+    <div class="banner-info">
+      <h3>Liggende banner, donker</h3>
+      <p>Voor een lichte achtergrond. Download: <a href="/assets/banners/keurmerk-liggend.png" download>PNG</a> of <a href="/assets/banners/keurmerk-liggend.svg" download>SVG</a>.</p>
+      <p class="codelabel">Code met afbeelding en link</p>
+      <pre class="code" id="html-liggend">&lt;a href=&quot;https://escortkeurmerk.nl/&quot; title=&quot;Escort Keurmerk&quot;&gt;&lt;img src=&quot;https://escortkeurmerk.nl/assets/banners/keurmerk-liggend.svg&quot; alt=&quot;Escort Keurmerk: escortbureau met vergunning&quot; width=&quot;320&quot; height=&quot;100&quot; loading=&quot;lazy&quot;&gt;&lt;/a&gt;</pre>
+      <button class="knop kopieer" type="button" data-kopieer="html-liggend">Kopieer de code</button>
+      <p class="codelabel">Script</p>
+      <pre class="code" id="js-liggend">&lt;script src=&quot;https://escortkeurmerk.nl/assets/banner.js&quot; data-vorm=&quot;liggend&quot; async&gt;&lt;/script&gt;</pre>
+      <button class="knop kopieer" type="button" data-kopieer="js-liggend">Kopieer het script</button>
+    </div>
+  </div>
+  <div class="banner">
+    <div class="banner-beeld donker"><img src="/assets/banners/keurmerk-liggend-licht.svg" alt="Liggende banner, licht" width="320" height="100"></div>
+    <div class="banner-info">
+      <h3>Liggende banner, licht</h3>
+      <p>Voor een donkere achtergrond. Download: <a href="/assets/banners/keurmerk-liggend-licht.png" download>PNG</a> of <a href="/assets/banners/keurmerk-liggend-licht.svg" download>SVG</a>.</p>
+      <p class="codelabel">Code met afbeelding en link</p>
+      <pre class="code" id="html-liggend-licht">&lt;a href=&quot;https://escortkeurmerk.nl/&quot; title=&quot;Escort Keurmerk&quot;&gt;&lt;img src=&quot;https://escortkeurmerk.nl/assets/banners/keurmerk-liggend-licht.svg&quot; alt=&quot;Escort Keurmerk: escortbureau met vergunning&quot; width=&quot;320&quot; height=&quot;100&quot; loading=&quot;lazy&quot;&gt;&lt;/a&gt;</pre>
+      <button class="knop kopieer" type="button" data-kopieer="html-liggend-licht">Kopieer de code</button>
+      <p class="codelabel">Script</p>
+      <pre class="code" id="js-liggend-licht">&lt;script src=&quot;https://escortkeurmerk.nl/assets/banner.js&quot; data-vorm=&quot;liggend-licht&quot; async&gt;&lt;/script&gt;</pre>
+      <button class="knop kopieer" type="button" data-kopieer="js-liggend-licht">Kopieer het script</button>
     </div>
   </div>
 </div></section>
-<script>document.getElementById("kopieer").addEventListener("click",function(){var k=this,t=document.getElementById("bannercode").textContent;
-  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){k.textContent="Gekopieerd";},function(){var r=document.createRange();r.selectNodeContents(document.getElementById("bannercode"));var s=getSelection();s.removeAllRanges();s.addRange(r);k.textContent="Code geselecteerd, kopieer met de hand";});});</script>
+<script>document.addEventListener("click",function(e){var k=e.target.closest("[data-kopieer]");if(!k)return;var el=document.getElementById(k.getAttribute("data-kopieer")),t=el.textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){k.textContent="Gekopieerd";},function(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);k.textContent="Geselecteerd, kopieer met de hand";});});</script>
 
 <section class="band wit" id="vragen"><div class="wrap"><div class="intro"><h2>Veelgestelde vragen</h2></div><div class="vragen"><details open><summary>Welke bureaus kunnen zich aanmelden?</summary><p>Escortbureaus en aanverwante bedrijven, zoals massage aan huis, die in Nederland met een geldige vergunning werken en de uitgangspunten van het keurmerk onderschrijven.</p></details><details><summary>Kan ik me aanmelden als zelfstandig werkende escort?</summary><p>Neem hiervoor contact met ons op via de <a href="/contact/">contactpagina</a>. Welke regels voor zelfstandigen gelden, verschilt per gemeente.</p></details><details><summary>In welke steden kan mijn bureau vermeld worden?</summary><p>In de steden waar je bureau werkt. Het overzicht is ingedeeld per provincie en stad, van Groningen tot Maastricht.</p></details><details><summary>Wat kost deelname?</summary><p>Een vermelding kost € 25 per maand, exclusief btw. Meer lees je op de pagina <a href="/tarieven/">Tarieven</a>.</p></details></div></div></section>
 <section class="band"><div class="wrap"><p class="bijgewerkt">Laatst bijgewerkt: 25 november 2026</p></div></section>
