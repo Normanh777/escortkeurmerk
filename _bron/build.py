@@ -51,11 +51,16 @@ def opties_html():
     alle = sorted((s for _, st in PROVINCIES for s in st), key=lambda s: s[0])
     return "".join(f'<option value="{s[1]}">{s[0]}</option>' for s in alle)
 
+def beeld(n, u, l):
+    slug = u.strip("/")
+    if (ROOT / "bureaus" / f"{slug}.webp").exists():
+        return f'<div class="bureau-beeld foto"><img src="/assets/bureaus/{slug}.webp" alt="Schermafbeelding van de website van {n}" width="900" height="540" loading="lazy"></div>'
+    return f'<div class="bureau-beeld" aria-hidden="true">{l}</div>'
+def kaart(n, u, t, s, k, l):
+    return (f'<a class="bureau {k}" href="{u}">{beeld(n, u, l)}'
+            f'<div class="bureau-tekst"><span class="label">{VINK}Keurmerk</span><h3>{n}</h3><span>{t}, {s}</span></div></a>')
 def bureaus_html():
-    return "\n".join(
-      f'<a class="bureau {k}" href="{u}"><div class="bureau-beeld" aria-hidden="true">{l}</div>'
-      f'<div class="bureau-tekst"><span class="label">{VINK}Keurmerk</span><h3>{n}</h3><span>{t}, {s}</span></div></a>'
-      for n, u, t, s, k, l in BUREAUS)
+    return "\n".join(kaart(*x) for x in BUREAUS)
 
 # ---------- bron: de goedgekeurde homepage ----------
 bron = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -98,6 +103,10 @@ css += """
 .veld input:focus-visible,.veld textarea:focus-visible{outline:3px solid var(--roos);outline-offset:1px}
 .veld small,.klein{font-size:.9rem;color:var(--inkt-zacht)}
 .valkuil{position:absolute;left:-9999px}
+.bureau-beeld.foto{background:var(--petrol-diep);padding:0}
+.bureau-beeld.foto::before,.bureau-beeld.foto::after{content:none}
+.bureau-beeld.foto img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.profielbeeld{max-width:560px;border-radius:18px;border:1px solid var(--lijn);display:block;height:auto;margin:6px 0 4px}
 .formfout{padding:12px 14px;border-radius:10px;background:var(--roos-zacht);color:#5A0F25;font-weight:600}
 .bureaus{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .stedenrij{display:flex;flex-wrap:wrap;gap:8px}
@@ -466,6 +475,7 @@ for n, u, t, s, k, l in BUREAUS:
     inhoud = f"""
 <section class="band"><div class="wrap"><div class="tekst">
   <p class="kern">{n} is een {t.lower()} uit {s} en voert het Escort Keurmerk.</p>
+  {f'<img class="profielbeeld" src="/assets/bureaus/{u.strip("/")}.webp" alt="Schermafbeelding van de website van {n}" width="900" height="540">' if (ROOT / "bureaus" / (u.strip("/") + ".webp")).exists() else ""}
   <h2>Gegevens</h2>
   <table class="gegevens">
     <tr><th scope="row">Soort bureau</th><td>{t}</td></tr>
@@ -493,8 +503,7 @@ for pad, s in STEDEN.items():
     n = s["naam"]
     if s["bureaus"]:
         kaarten = "\n".join(
-          f'<a class="bureau {x[4]}" href="{x[1]}"><div class="bureau-beeld" aria-hidden="true">{x[5]}</div>'
-          f'<div class="bureau-tekst"><span class="label">{VINK}Keurmerk</span><h3>{x[0]}</h3><span>{x[2]}, {x[3]}</span></div></a>'
+          kaart(*x)
           for x in (BUREAU_OP_NAAM[b] for b in s["bureaus"]))
         blok_bureaus = f'<div class="intro"><h2>Bureaus met het keurmerk in {n}</h2></div><div class="bureaus">{kaarten}</div>'
     else:
@@ -588,6 +597,7 @@ if UIT.exists(): shutil.rmtree(UIT)
 (UIT / "assets").mkdir(parents=True)
 (UIT / "assets" / "site.css").write_text(css.strip() + "\n", encoding="utf-8")
 shutil.copy(ROOT / "keurmerk.svg", UIT / "assets" / "keurmerk.svg")
+shutil.copytree(ROOT / "bureaus", UIT / "assets" / "bureaus")
 if not VOORBEELD: shutil.copy(ROOT / "verstuur.php", UIT / "verstuur.php")
 
 def relatief(tekst, pad):

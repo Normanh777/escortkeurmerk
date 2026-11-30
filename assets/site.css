@@ -199,6 +199,10 @@ p{margin:0}
 .veld input:focus-visible,.veld textarea:focus-visible{outline:3px solid var(--roos);outline-offset:1px}
 .veld small,.klein{font-size:.9rem;color:var(--inkt-zacht)}
 .valkuil{position:absolute;left:-9999px}
+.bureau-beeld.foto{background:var(--petrol-diep);padding:0}
+.bureau-beeld.foto::before,.bureau-beeld.foto::after{content:none}
+.bureau-beeld.foto img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.profielbeeld{max-width:560px;border-radius:18px;border:1px solid var(--lijn);display:block;height:auto;margin:6px 0 4px}
 .formfout{padding:12px 14px;border-radius:10px;background:var(--roos-zacht);color:#5A0F25;font-weight:600}
 .bureaus{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .stedenrij{display:flex;flex-wrap:wrap;gap:8px}
