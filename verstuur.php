@@ -1,6 +1,6 @@
 <?php
 // Verwerkt het contact- en het aanmeldformulier van escortkeurmerk.nl en stuurt het bericht per e-mail door.
-const ONTVANGER = '';                                 // e-mailadres waar de berichten binnenkomen
+const ONTVANGER = 'info@escortkeurmerk.nl';                              // e-mailadres waar de berichten binnenkomen
 const AFZENDER  = 'formulier@escortkeurmerk.nl';
 
 function schoon($v) { return trim(str_replace(["\r", "\n", "\0"], ' ', (string)$v)); }
