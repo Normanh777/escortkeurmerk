@@ -1,0 +1,14 @@
+
+<section class="band wit" id="banner"><div class="wrap">
+  <div class="intro"><h2>De keurmerkbanner voor je website</h2>
+  <p>Aangesloten bureaus plaatsen de keurmerkbanner op hun eigen website. De banner linkt naar escortkeurmerk.nl, zodat bezoekers kunnen nagaan dat je bureau is aangesloten. Kopieer de code en plak hem in de voettekst of op de homepage van je site.</p></div>
+  <div class="banner">
+    <div class="banner-beeld"><img src="/assets/keurmerk.svg" alt="Escort Keurmerk" width="160" height="160"></div>
+    <div style="display:grid;gap:12px;min-width:0">
+      <pre class="code" id="bannercode">&lt;a href="https://escortkeurmerk.nl/" title="Escort Keurmerk"&gt;&lt;img src="https://escortkeurmerk.nl/assets/keurmerk.svg" alt="Escort Keurmerk: escortbureau met vergunning" width="160" height="160" loading="lazy"&gt;&lt;/a&gt;</pre>
+      <button class="knop kopieer" type="button" id="kopieer">Kopieer de code</button>
+    </div>
+  </div>
+</div></section>
+<script>document.getElementById("kopieer").addEventListener("click",function(){var k=this,t=document.getElementById("bannercode").textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){k.textContent="Gekopieerd";},function(){var r=document.createRange();r.selectNodeContents(document.getElementById("bannercode"));var s=getSelection();s.removeAllRanges();s.addRange(r);k.textContent="Code geselecteerd, kopieer met de hand";});});</script>
