@@ -13,6 +13,62 @@ MELDEN = """
 ARTIKELEN = [
 
 dict(
+ pad="/wet-gemeentelijk-toezicht-seksbedrijven/",
+ datum="2026-12-01",
+ titel="Wet gemeentelijk toezicht seksbedrijven: wat staat erin?",
+ samenvatting="Sinds mei 2026 ligt er een wetsvoorstel bij de Tweede Kamer dat regelt welke gevoelige gegevens een seksbedrijf en de gemeente mogen vastleggen. Wat erin staat en hoe ver het is.",
+ beschrijving="Wat regelt de Wet gemeentelijk toezicht seksbedrijven? Over gegevens van sekswerkers, de bewaartermijn van zeven jaar en de stand in de Tweede Kamer.",
+ inhoud="""
+  <p class="kern">De Wet gemeentelijk toezicht seksbedrijven is een wetsvoorstel dat op 20 mei 2026 bij de Tweede Kamer is ingediend. Het regelt dat exploitanten en gemeenten gevoelige gegevens van sekswerkers mogen verwerken als dat nodig is om de gemeentelijke regels na te leven en te controleren. Het voorstel is nog geen wet: de Tweede Kamer heeft er op 7 september 2026 schriftelijke vragen over gesteld.</p>
+
+  <h2>Wat regelt het voorstel?</h2>
+  <p>Het voorstel verandert maar één artikel: artikel 151a van de Gemeentewet. Dat is het artikel waarmee gemeenten in hun verordening regels stellen aan bedrijven die bedrijfsmatig gelegenheid geven tot sekswerk. Er komen vier leden bij.</p>
+  <p>De kern is een uitzondering op de privacywet AVG. Die verbiedt in beginsel het verwerken van bijzondere persoonsgegevens. Het voorstel maakt dat mogelijk voor drie soorten gegevens: gegevens over iemands seksueel gedrag, over gezondheid en over ras of etnische afkomst. Dat mag alleen als de gemeentelijke verordening bepaalt dat het nodig is voor de naleving van de regels door de exploitant, of voor toezicht en handhaving.</p>
+
+  <h2>Waarom is dit nodig?</h2>
+  <p>Veel gemeenten eisen van een exploitant dat hij een intakegesprek voert met iedere sekswerker en daar een verslag van bewaart. Zo moet blijken of iemand zelfredzaam is en vrijwillig werkt. Volgens de toelichting bij het voorstel gaat het ook om de controle of iemand meerderjarig is en om de taaleis die veel gemeenten stellen.</p>
+  <p>Zo'n verslag zegt per definitie iets over iemands werk als sekswerker, en dat geldt als een bijzonder persoonsgegeven. De Afdeling bestuursrechtspraak van de Raad van State oordeelde op 29 augustus 2018 in een zaak over Amsterdam dat daar geen wettelijke basis voor was. Het wetsvoorstel moet dat gat dichten.</p>
+
+  <h2>Welke waarborgen staan erin?</h2>
+  <ul>
+    <li><strong>Een bewaartermijn.</strong> Gegevens worden niet langer bewaard dan nodig is. De gemeente legt de termijn vast in de verordening, en die is nooit langer dan zeven jaar na de eerste verwerking.</li>
+    <li><strong>Beperkte toegang.</strong> De verordening moet regelen wie de gegevens mag inzien en dat wordt bijgehouden wie ze heeft geraadpleegd.</li>
+    <li><strong>Een controle om de vijf jaar.</strong> De gegevensbescherming wordt elke vijf jaar getoetst. De uitkomst gaat naar de Autoriteit Persoonsgegevens.</li>
+    <li><strong>Beveiliging bij de exploitant.</strong> Een bedrijf moet de toegang tot de gegevens fysiek of digitaal afschermen.</li>
+  </ul>
+  <p>De toelichting zegt ook wat niet de bedoeling is. De bevoegdheid is uitdrukkelijk niet bedoeld voor toezicht op individuele sekswerkers, en gemeenten mogen geen dossiers over sekswerkers aanleggen. De regels van artikel 151a richten zich tot de exploitant.</p>
+
+  <h2>Geldt het ook voor escortbureaus?</h2>
+  <p>Het voorstel noemt geen soorten bedrijven. Het sluit aan bij de regels die een gemeente zelf in haar verordening stelt. De toelichting noemt escortbedrijven wel als een van de bedrijven waarvoor relatief veel gemeenten een vergunning eisen. Stelt jouw gemeente zulke eisen aan een escortbureau, dan kan de gemeente daar na invoering van de wet ook de verwerking van deze gegevens aan koppelen. Wat er nu per gemeente geldt, lees je op onze <a href="/overzicht/">stadspagina's</a>.</p>
+
+  <h2>Wat merk je ervan als bureau?</h2>
+  <p>De wet zelf legt je geen nieuwe plicht op. Wat je moet vastleggen, volgt uit de verordening en de vergunning van je gemeente. De wet geeft daar een grondslag voor en verbindt er voorwaarden aan. Reken er wel op dat je moet kunnen laten zien hoe je verslagen van intakegesprekken beveiligt en wanneer je ze vernietigt. Bureaus met het <a href="/het-escort-keurmerk/">Escort Keurmerk</a> werken met een vergunning en hebben dus nu al met deze gemeentelijke eisen te maken.</p>
+
+  <h2>En als klant?</h2>
+  <p>De voorbeelden in de toelichting gaan over gegevens van sekswerkers. Voor de gegevens die een bureau van jou als klant vastlegt, blijft gewoon de AVG gelden.</p>
+
+  <h2>Hoe ver is het voorstel?</h2>
+  <p>Een eerdere versie stond van 2 januari tot en met 28 februari 2023 open voor internetconsultatie. De Raad van State adviseerde op 17 april 2024 om het voorstel op enkele punten aan te passen, onder meer bij de bewaartermijn. Daarna is de termijn van maximaal zeven jaar na de eerste verwerking in het voorstel gekomen.</p>
+  <p>Op 20 mei 2026 is het voorstel ingediend door de minister van Justitie en Veiligheid. De Kamercommissie stelde haar verslag vast op 7 september 2026. Tien fracties stelden daarin vragen, onder meer over privacy, de bewaartermijn en de verschillen tussen gemeenten. Op 1 december 2026 was dat verslag het laatste stuk in het dossier en stond het voorstel nog als in behandeling bij de Tweede Kamer. Daarna volgt nog de Eerste Kamer. Wordt het voorstel aangenomen, dan gaat de wet in op de dag na publicatie in het Staatsblad.</p>
+  <p>Dit artikel is algemene informatie en geen juridisch advies.</p>
+""",
+ bronnen=[
+  ("Eerste Kamer, dossier 36.948: Wet gemeentelijk toezicht seksbedrijven", "https://www.eerstekamer.nl/wetsvoorstel/36948_wet_gemeentelijk_toezicht"),
+  ("Voorstel van wet (Kamerstuk 36 948, nr. 2)", "https://www.eerstekamer.nl/behandeling/20260520/voorstel_van_wet_29/document3/f=/vmxomyl07syq.pdf"),
+  ("Memorie van toelichting (Kamerstuk 36 948, nr. 3)", "https://www.eerstekamer.nl/behandeling/20260520/memorie_van_toelichting_29/document3/f=/vmxomyl07ryo.pdf"),
+  ("Advies Raad van State en nader rapport (Kamerstuk 36 948, nr. 4)", "https://www.eerstekamer.nl/behandeling/20260520/advies_raad_van_state_en_nader/document3/f=/vmxomyl07syp.pdf"),
+  ("Verslag van de vaste commissie voor Justitie en Veiligheid (Kamerstuk 36 948, nr. 5)", "https://www.eerstekamer.nl/behandeling/20260907/verslag_2/document3/f=/vn0rjz3fv7zl.pdf"),
+  ("Officiële bekendmakingen, alle stukken in dossier 36948", "https://zoek.officielebekendmakingen.nl/dossier/36948"),
+  ("Het CCV, internetconsultatie Wet gemeentelijk toezicht seksbedrijven", "https://hetccv.nl/internetconsultatie-wet-gemeentelijk-toezicht-seksbedrijven-van-start/"),
+ ],
+ vragen=[
+  ("Wat is de Wet gemeentelijk toezicht seksbedrijven?", "Een wetsvoorstel dat artikel 151a van de Gemeentewet aanvult. Het geeft exploitanten en gemeenten een wettelijke basis om gevoelige gegevens van sekswerkers te verwerken als dat nodig is voor de naleving van en het toezicht op gemeentelijke regels."),
+  ("Is de Wet gemeentelijk toezicht seksbedrijven al van kracht?", "Nee. Het voorstel is op 20 mei 2026 ingediend en was op 1 december 2026 nog in behandeling bij de Tweede Kamer. Daarna moet ook de Eerste Kamer nog instemmen."),
+  ("Hoe lang mogen gegevens van sekswerkers bewaard worden?", "Volgens het voorstel niet langer dan nodig. De gemeente legt een termijn vast in de verordening, en die is nooit langer dan zeven jaar na de eerste verwerking."),
+  ("Mag de gemeente straks een dossier over een sekswerker bijhouden?", "Nee. Volgens de toelichting is de bevoegdheid niet bedoeld voor toezicht op individuele sekswerkers en mogen gemeenten geen dossiers over sekswerkers aanleggen."),
+ ]),
+
+dict(
  pad="/jouw-rechten-als-klant-wat-de-nederlandse-wet-zegt/",
  datum="2025-09-24", bijgewerkt="25 november 2026",
  titel="Jouw rechten als klant: wat de Nederlandse wet zegt",
