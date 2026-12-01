@@ -638,6 +638,8 @@ if not VOORBEELD:
     regels += "".join(f"Redirect 302 {p} /overzicht/\n" for p in OVERGESLAGEN)
     regels += "Redirect 302 /escorts-in-rotterdam/ /overzicht/\n"
     regels += "RedirectMatch 404 ^/(_bron|README\\.md)\n"
+    # Tijdelijk Hostinger-adres (…hostingersite.com) toont dezelfde site: buiten zoekmachines houden.
+    regels += 'SetEnvIfNoCase Host hostingersite\\.com VOORBEELDADRES\n<IfModule mod_headers.c>\nHeader set X-Robots-Tag "noindex, nofollow" env=VOORBEELDADRES\n</IfModule>\n'
     (UIT / ".htaccess").write_text(regels, encoding="utf-8")
     (UIT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASIS}/sitemap.xml\n", encoding="utf-8")
 
