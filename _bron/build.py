@@ -183,12 +183,16 @@ def pagina(pad, titel, beschrijving, h1, inleiding, inhoud, vragen=None, extra_s
     if len(titel) > 60 or len(beschrijving) > 160: print("LET OP lengte:", pad, len(titel), len(beschrijving))
     graaf = [
         {"@type": "WebPage", "@id": canoniek + "#pagina", "url": canoniek, "name": titel, "description": beschrijving,
-         "inLanguage": "nl-NL", "dateModified": "2026-11-25",
+         "inLanguage": "nl-NL", "dateModified": "@@ISO@@",
          "isPartOf": {"@id": BASIS + "/#website"}, "publisher": {"@id": BASIS + "/#organisatie"}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Home", "item": BASIS + "/"},
             {"@type": "ListItem", "position": 2, "name": h1, "item": canoniek}]},
     ]
+    if pad in STEDEN or pad == "/het-escort-keurmerk/":
+        graaf.append({"@type": "Article", "headline": titel, "description": beschrijving, "inLanguage": "nl-NL",
+                      "dateModified": "@@ISO@@", "mainEntityOfPage": canoniek,
+                      "author": {"@id": BASIS + "/#organisatie"}, "publisher": {"@id": BASIS + "/#organisatie"}})
     if vragen: graaf.append(faq_schema(vragen))
     if extra_schema: graaf.append(extra_schema)
     schema = json.dumps({"@context": "https://schema.org", "@graph": graaf}, ensure_ascii=False)
@@ -201,7 +205,7 @@ def pagina(pad, titel, beschrijving, h1, inleiding, inhoud, vragen=None, extra_s
 </div></section>
 {inhoud}
 {('<section class="band wit" id="vragen"><div class="wrap"><div class="intro"><h2>Veelgestelde vragen</h2></div>' + faq_html(vragen) + '</div></section>') if vragen else ''}
-<section class="band"><div class="wrap"><p class="bijgewerkt">Laatst bijgewerkt: {bijgewerkt}</p></div></section>
+<section class="band"><div class="wrap"><p class="bijgewerkt">Laatst bijgewerkt: @@NL@@</p></div></section>
 </main>
 {voet}
 </body>
@@ -584,7 +588,7 @@ for i, a in enumerate(LIVE):
 <section class="band wit"><div class="wrap"><div class="intro"><h2>Lees ook</h2></div>{bloglijst(andere)}<p class="onder"><a class="tekstlink" href="/blog/">Alle artikelen</a></p></div></section>
 """
     schema = {"@type": "BlogPosting", "headline": a["titel"], "description": a["beschrijving"],
-              "datePublished": a["datum"], "dateModified": "2026-11-25" if a.get("bijgewerkt") else a["datum"],
+              "datePublished": a["datum"], "dateModified": "@@ISO@@",
               "inLanguage": "nl-NL", "mainEntityOfPage": BASIS + a["pad"],
               "author": {"@id": BASIS + "/#organisatie"}, "publisher": {"@id": BASIS + "/#organisatie"}}
     PAGINAS[a["pad"]] = pagina(a["pad"], a["titel"] + " | Escort Keurmerk", a["beschrijving"], a["titel"], a["samenvatting"],
@@ -630,13 +634,26 @@ def relatief(tekst, pad):
 
 import hashlib
 CSSV = hashlib.md5(css.encode()).hexdigest()[:8]
+# Datum per pagina: verandert alleen als de inhoud van die pagina verandert.
+import json as _json
+_dbpad = ROOT / "datums.json"
+DATUMS = _json.loads(_dbpad.read_text()) if _dbpad.exists() else {}
+for pad, tekst in list(PAGINAS.items()):
+    h = hashlib.md5(tekst.encode()).hexdigest()
+    oud = DATUMS.get(pad)
+    if not oud or oud["hash"] != h:
+        DATUMS[pad] = {"hash": h, "datum": VANDAAG}
+    iso = DATUMS[pad]["datum"]
+    PAGINAS[pad] = tekst.replace("@@ISO@@", iso).replace("@@NL@@", datum_nl(iso))
+if not VOORBEELD:
+    _dbpad.write_text(_json.dumps({p: DATUMS[p] for p in sorted(PAGINAS)}, indent=0), encoding="utf-8")
 for pad, tekst in PAGINAS.items():
     doel = UIT / pad.strip("/") / "index.html"
     doel.parent.mkdir(parents=True, exist_ok=True)
     doel.write_text(relatief(tekst, pad) if VOORBEELD else tekst.replace('/assets/site.css"', f'/assets/site.css?v={CSSV}"'), encoding="utf-8")
 
 if not VOORBEELD:
-    urls = "".join(f"<url><loc>{BASIS}{p}</loc><lastmod>2026-11-25</lastmod></url>\n" for p in PAGINAS if p != "/bedankt/")
+    urls = "".join(f"<url><loc>{BASIS}{p}</loc><lastmod>{DATUMS[p]["datum"]}</lastmod></url>\n" for p in PAGINAS if p != "/bedankt/")
     (UIT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
     regels = ("RewriteEngine On\n# Eén adres: www en het tijdelijke Hostinger-adres gaan naar escortkeurmerk.nl\n"
               "RewriteCond %{HTTP_HOST} ^www\\. [NC,OR]\nRewriteCond %{HTTP_HOST} hostingersite\\.com$ [NC]\n"
