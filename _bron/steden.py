@@ -470,7 +470,7 @@ STEDEN.update({
     ("Hoeveel seksbedrijven mogen er in Súdwest-Fryslân zijn?", "Twee. Het aantal vergunningen is aan dat maximum gebonden."),
   ]),
 
-"/Drachten": dict(
+"/Drachten/": dict(
   naam="Drachten", gemeente="Smallingerland", provincie="Friesland", bureaus=[],
   kern="Drachten hoort bij de gemeente Smallingerland. Voor een seksinrichting of escortbedrijf is daar een exploitatievergunning nodig.",
   regels=[
@@ -584,7 +584,7 @@ STEDEN.update({
     ("Valt thuiswerken in Almere onder de regels voor seksbedrijven?", "Nee. Sinds de wijziging van april 2024 valt thuiswerken niet onder de term seksbedrijf."),
   ]),
 
-"/Lelystad": dict(
+"/Lelystad/": dict(
   naam="Lelystad", gemeente="Lelystad", provincie="Flevoland", bureaus=[],
   kern="Lelystad heeft een eigen Nota prostitutie en seksbranche. Voor een seksbedrijf of escortbedrijf is een vergunning nodig, en zelfstandig werkende sekswerkers hebben een gelijkwaardige positie.",
   regels=[

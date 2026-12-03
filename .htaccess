@@ -31,14 +31,14 @@ Redirect 301 /plaats/helmond/ /helmond/
 Redirect 301 /plaats/leeuwarden/ /leeuwarden/
 Redirect 301 /plaats/heerenveen/ /Heerenveen/
 Redirect 301 /plaats/sneek/ /Sneek/
-Redirect 301 /plaats/drachten/ /Drachten
+Redirect 301 /plaats/drachten/ /Drachten/
 Redirect 301 /plaats/harlingen/ /Harlingen/
 Redirect 301 /plaats/middelburg/ /middelburg/
 Redirect 301 /plaats/vlissingen/ /vlissingen/
 Redirect 301 /plaats/terneuzen/ /terneuzen/
 Redirect 301 /plaats/hulst/ /hulst/
 Redirect 301 /plaats/almere/ /almere/
-Redirect 301 /plaats/lelystad/ /Lelystad
+Redirect 301 /plaats/lelystad/ /Lelystad/
 Redirect 301 /plaats/zeewolde/ /Zeewolde/
 Redirect 301 /plaats/groningen/ /groningen/
 Redirect 301 /plaats/delfzijl/ /delfzijl/
@@ -59,6 +59,16 @@ Redirect 302 /veenendaal /overzicht/
 Redirect 302 /goes/ /overzicht/
 Redirect 302 /Den-bosch/ /overzicht/
 Redirect 302 /escorts-in-rotterdam/ /overzicht/
+RedirectMatch 301 ^/onze-partners(/.*)?$ /overzicht/
+RedirectMatch 301 ^/nieuw-bureau-aanmelden(/.*)?$ /aanmelden/
+RedirectMatch 301 ^/mijn-account(/.*)?$ /
+RedirectMatch 301 ^/winkel(/.*)?$ /
+RedirectMatch 301 ^/winkelwagen(/.*)?$ /
+RedirectMatch 301 ^/afrekenen(/.*)?$ /
+RedirectMatch 301 ^/checkout(/.*)?$ /
+RedirectMatch 301 ^/categorie(/.*)?$ /
+RedirectMatch 301 ^/het-nieuwe-escort-keurmerk(/.*)?$ /het-escort-keurmerk/
+RedirectMatch 301 ^/escort-dames-kiezen-bewust-voor-legale-bureaus(/.*)?$ /blog/
 RedirectMatch 404 ^/(_bron|README\.md)
 SetEnvIfNoCase Host hostingersite\.com VOORBEELDADRES
 <IfModule mod_headers.c>

@@ -12,10 +12,10 @@ BASIS = "https://escortkeurmerk.nl"
 
 PROVINCIES_ALLE = [
  ("Groningen", [("Groningen","/groningen/"),("Delfzijl","/delfzijl/"),("Hoogezand-Sappemeer","/Hoogezand-Sappemeer/")]),
- ("Friesland", [("Leeuwarden","/leeuwarden/"),("Heerenveen","/Heerenveen/"),("Sneek","/Sneek/"),("Drachten","/Drachten"),("Harlingen","/Harlingen/")]),
+ ("Friesland", [("Leeuwarden","/leeuwarden/"),("Heerenveen","/Heerenveen/"),("Sneek","/Sneek/"),("Drachten","/Drachten/"),("Harlingen","/Harlingen/")]),
  ("Drenthe", [("Assen","/assen/"),("Emmen","/Emmen/"),("Hoogeveen","/Hoogeveen/"),("Meppel","/Meppel/"),("Coevorden","/coevorden/")]),
  ("Overijssel", [("Zwolle","/zwolle/"),("Deventer","/deventer/"),("Enschede","/enschede/"),("Hengelo","/hengelo/"),("Almelo","/almelo/")]),
- ("Flevoland", [("Almere","/almere/"),("Lelystad","/Lelystad"),("Dronten","/Dronten/"),("Emmeloord","/emmeloord/"),("Zeewolde","/Zeewolde/")]),
+ ("Flevoland", [("Almere","/almere/"),("Lelystad","/Lelystad/"),("Dronten","/Dronten/"),("Emmeloord","/emmeloord/"),("Zeewolde","/Zeewolde/")]),
  ("Gelderland", [("Arnhem","/arnhem/"),("Nijmegen","/Nijmegen/"),("Apeldoorn","/Apeldoorn/"),("Ede","/ede/"),("Doetinchem","/Doetinchem/")]),
  ("Utrecht", [("Utrecht","/utrecht/"),("Amersfoort","/Amersfoort/"),("Veenendaal","/veenendaal"),("Nieuwegein","/Nieuwegein/"),("Zeist","/Zeist/")]),
  ("Noord-Holland", [("Amsterdam","/amsterdam/",3),("Haarlem","/Haarlem/"),("Zaanstad","/zaanstad/"),("Alkmaar","/alkmaar/"),("Haarlemmermeer","/haarlemmermeer/")]),
@@ -179,6 +179,8 @@ def faq_html(vragen):
 
 def pagina(pad, titel, beschrijving, h1, inleiding, inhoud, vragen=None, extra_schema=None, bijgewerkt="25 november 2026"):
     canoniek = BASIS + pad
+    if len(titel) > 60 and titel.endswith(" | Escort Keurmerk"): titel = titel[:-len(" | Escort Keurmerk")]
+    if len(titel) > 60 or len(beschrijving) > 160: print("LET OP lengte:", pad, len(titel), len(beschrijving))
     graaf = [
         {"@type": "WebPage", "@id": canoniek + "#pagina", "url": canoniek, "name": titel, "description": beschrijving,
          "inLanguage": "nl-NL", "dateModified": "2026-11-25",
@@ -224,7 +226,7 @@ vragen_keurmerk = [
 PAGINAS["/het-escort-keurmerk/"] = pagina(
  "/het-escort-keurmerk/",
  "Het Escort Keurmerk: wat het is en waar het voor staat",
- "Het Escort Keurmerk is voor escortbureaus in Nederland die met een vergunning en netjes werken. Lees waar een bureau met keurmerk voor staat en hoe de vergunning werkt.",
+ "Het Escort Keurmerk is voor escortbureaus die met een vergunning en netjes werken. Lees waar een bureau met keurmerk voor staat en hoe de vergunning werkt.",
  "Het Escort Keurmerk",
  "Een herkenbaar teken voor escortbureaus die met een vergunning werken en goed omgaan met hun klanten en hun escorts.",
  f"""
@@ -502,10 +504,10 @@ for n, u, t, s, k, l in BUREAUS:
   <p>Wat de gemeente van een escortbedrijf vraagt, lees je op de pagina <a href="{stadpad}">Escortbureaus in {s}</a>.</p>
 </div></div></section>
 """
-    PAGINAS[u] = pagina(u, f"{n}: {t.lower()} in {s} met Escort Keurmerk",
+    PAGINAS[u] = pagina(u, f"{n}: {t.lower()} in {s}" if len(f"{n}: {t.lower()} in {s}") <= 60 else f"{n} | Escort Keurmerk",
         f"{n} is een {t.lower()} uit {s} met het Escort Keurmerk. Bekijk de gegevens en het vergunningnummer.",
         n, f"{t} in {s}, aangesloten bij het Escort Keurmerk.", inhoud, None,
-        {"@type": "LocalBusiness", "name": n, "url": BASIS + u, "areaServed": s,
+        {"@type": "Organization", "name": n, "url": BASIS + u, "areaServed": s,
          "identifier": {"@type": "PropertyValue", "name": "Vergunningnummer", "value": VERGUNNING}})
 
 # ---------- Stadspagina's ----------
@@ -547,8 +549,8 @@ for pad, s in STEDEN.items():
 </div></section>
 """
     aantal = len(s["bureaus"])
-    beschrijving = (f"Escortbureaus met vergunning in {n}: " +
-        (f"{aantal} {'bureau' if aantal == 1 else 'bureaus'} met het Escort Keurmerk" if aantal else "het overzicht van bureaus met het Escort Keurmerk") +
+    beschrijving = (f"Escortbureaus in {n}: " +
+        (f"{aantal} {'bureau' if aantal == 1 else 'bureaus'} met het Escort Keurmerk" if aantal else "bureaus met het Escort Keurmerk") +
         f" en de regels van de gemeente {s['gemeente']} voor escortbedrijven.")
     PAGINAS[pad] = pagina(pad, f"Escortbureaus in {n}: vergunning en regels", beschrijving,
         f"Escortbureaus in {n}", f"Bureaus met het Escort Keurmerk in {n} en de regels die de gemeente {s['gemeente']} aan escortbedrijven stelt.", inhoud, s["vragen"])
@@ -642,6 +644,11 @@ if not VOORBEELD:
     regels += "".join(f"Redirect 301 /plaats/{p.strip('/').lower()}/ {p}\n" for p in STEDEN)
     regels += "".join(f"Redirect 302 {p} /overzicht/\n" for p in OVERGESLAGEN)
     regels += "Redirect 302 /escorts-in-rotterdam/ /overzicht/\n"
+    # Adressen van de oude site die niet meer bestaan
+    for oud, nieuw in (("/onze-partners", "/overzicht/"), ("/nieuw-bureau-aanmelden", "/aanmelden/"), ("/mijn-account", "/"),
+                       ("/winkel", "/"), ("/winkelwagen", "/"), ("/afrekenen", "/"), ("/checkout", "/"), ("/categorie", "/"),
+                       ("/het-nieuwe-escort-keurmerk", "/het-escort-keurmerk/"), ("/escort-dames-kiezen-bewust-voor-legale-bureaus", "/blog/")):
+        regels += f"RedirectMatch 301 ^{oud}(/.*)?$ {nieuw}\n"
     regels += "RedirectMatch 404 ^/(_bron|README\\.md)\n"
     # Tijdelijk Hostinger-adres (…hostingersite.com) toont dezelfde site: buiten zoekmachines houden.
     regels += 'SetEnvIfNoCase Host hostingersite\\.com VOORBEELDADRES\n<IfModule mod_headers.c>\nHeader set X-Robots-Tag "noindex, nofollow" env=VOORBEELDADRES\n</IfModule>\n'
