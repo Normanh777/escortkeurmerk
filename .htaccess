@@ -1,3 +1,8 @@
+RewriteEngine On
+# Eén adres: www en het tijdelijke Hostinger-adres gaan naar escortkeurmerk.nl
+RewriteCond %{HTTP_HOST} ^www\. [NC,OR]
+RewriteCond %{HTTP_HOST} hostingersite\.com$ [NC]
+RewriteRule ^ https://escortkeurmerk.nl%{REQUEST_URI} [R=301,L]
 Redirect 301 /plaats/amsterdam/ /amsterdam/
 Redirect 301 /plaats/haarlem/ /Haarlem/
 Redirect 301 /plaats/zaanstad/ /zaanstad/

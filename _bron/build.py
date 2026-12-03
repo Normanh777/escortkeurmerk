@@ -152,6 +152,8 @@ HOOFD = """<!DOCTYPE html>
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="Escort Keurmerk">
 <meta property="og:title" content="{titel}">
+<meta property="og:image" content="https://escortkeurmerk.nl/assets/banners/keurmerk-rond.png">
+<meta name="twitter:card" content="summary">
 <meta property="og:description" content="{beschrijving}">
 <meta property="og:url" content="{canoniek}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -634,7 +636,10 @@ for pad, tekst in PAGINAS.items():
 if not VOORBEELD:
     urls = "".join(f"<url><loc>{BASIS}{p}</loc><lastmod>2026-11-25</lastmod></url>\n" for p in PAGINAS if p != "/bedankt/")
     (UIT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")
-    regels = "".join(f"Redirect 301 /plaats/{p.strip('/').lower()}/ {p}\n" for p in STEDEN)
+    regels = ("RewriteEngine On\n# Eén adres: www en het tijdelijke Hostinger-adres gaan naar escortkeurmerk.nl\n"
+              "RewriteCond %{HTTP_HOST} ^www\\. [NC,OR]\nRewriteCond %{HTTP_HOST} hostingersite\\.com$ [NC]\n"
+              "RewriteRule ^ https://escortkeurmerk.nl%{REQUEST_URI} [R=301,L]\n")
+    regels += "".join(f"Redirect 301 /plaats/{p.strip('/').lower()}/ {p}\n" for p in STEDEN)
     regels += "".join(f"Redirect 302 {p} /overzicht/\n" for p in OVERGESLAGEN)
     regels += "Redirect 302 /escorts-in-rotterdam/ /overzicht/\n"
     regels += "RedirectMatch 404 ^/(_bron|README\\.md)\n"
